@@ -1,0 +1,23 @@
+# Core Backend
+Flask==2.3.3
+flask-cors==4.0.0
+
+# AI & Machine Learning
+tensorflow==2.13.0
+numpy==1.24.3
+scikit-learn==1.3.0
+
+# Computer Vision
+opencv-python==4.8.1.78
+mediapipe==0.10.5
+
+# Image & Data Handling
+Pillow==10.0.1
+pandas==2.0.3
+
+# Utilities
+protobuf==3.20.3
+requests==2.31.0
+
+# Optional (for packaging later)
+pyinstaller==6.3.0

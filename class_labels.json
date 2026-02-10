@@ -1,0 +1,12 @@
+{
+    "FOOLISH": 0,
+    "SHORT": 1,
+    "TALL": 2,
+    "HAPPY": 3,
+    "FLOWER": 4,
+    "WEEK": 5,
+    "GREEN": 6,
+    "WHAT": 7,
+    "REMEMBER": 8,
+    "FOOD": 9
+}

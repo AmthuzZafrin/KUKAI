@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUKAI - Sign Language App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+
+
+
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="settings-wrapper">
+        <button id="settingsBtn" class="settings-btn">⚙️</button>
+
+        <div id="settingsPopup" class="settings-popup hidden">
+            <h4 data-i18n="settings">Settings</h4>
+
+
+            <div class="setting-row">
+                <span data-i18n="voiceOutput">Voice Output</span>
+                <label class="switch">
+                    <input type="checkbox" id="voiceToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+             <div class="setting-row">
+                <span data-i18n="darkMode">Dark Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <span data-i18n="predictionHistory">Prediction History</span>
+                <button class="history-btn" onclick="openHistory()" data-i18n="view">View</button>
+            </div>
+
+            <div id="historyPopup" class="history-popup hidden">
+                <div class="history-header">
+                    <h4 data-i18n="predictionHistory">Prediction History</h4>
+                    
+                </div>
+
+                <ul id="historyList"></ul>
+
+                <button class="clear-history" onclick="clearHistory()" data-i18n="clearhistory">Clear History</button>
+                <button class="close-btn" onclick="closeHistory()" data-i18n="close">Close</button>
+            </div>
+
+            
+            <button class="help-btn" onclick="openHelp(event)">
+               <span data-i18n="help">How to use</span> ❓ 
+            </button>
+
+            <div id="helpPopup" class="help-popup hidden">
+                <h3 id="helpTitle">How to Use KUKAI</h3>
+
+                <ol id="helpSteps"></ol>
+
+                <button class="close-btn" onclick="closeHelp()">
+                    <span data-i18n="close">Close</span> 
+                </button>
+            </div>
+
+            <button class="close-btn" onclick="closeSettings()">
+                <span data-i18n="close">Close</span> 
+            </button>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+        <div class="container">
+            <div class="home-screen">
+                <div class="hand-icon">👋</div>
+                <h1 class="main-title">KUKAI</h1>
+                <div class="subtitle">
+                    <span class="star">⭐</span>
+                    <span data-i18n="tagline">YOUR KURAL YOUR KAI</span>
+                    <span class="star">⭐</span>
+                </div>
+                <div class="description-box">
+                     <p data-i18n="welcomeText">
+                        Welcome to KUKAI – an AI-powered educational platform for inclusive learning through sign language translation.
+                    </p>
+                </div>
+                <button class="btn btn-primary" onclick="goToScreen('languageScreen')">
+                    <span>⚡</span>
+                    <span data-i18n="getStarted">Get Started</span>
+                    <span>✨</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Language Screen -->
+    <div id="languageScreen" class="screen">
+        <div class="container">
+            <div class="page-title">
+                <div style="font-size: 5rem; margin-bottom: 1rem;">🌍</div>
+                <h2 data-i18n="selectLanguage">Select Language</h2>
+                <p data-i18n="chooseLanguage">Choose your preferred language for the app</p>
+            </div>
+            <div class="grid-2">
+                <button class="card gradient-rose-pink" onclick="selectLanguage('tamil')">
+                    <div class="card-content">
+                        <div class="card-emoji">🇮🇳</div>
+                        <div>தமிழ்</div>
+                    </div>
+                </button>
+                <button class="card gradient-amber-yellow" onclick="selectLanguage('english')">
+                    <div class="card-content">
+                        <div class="card-emoji">🌍</div>
+                        <div>English</div>
+                    </div>
+                </button>
+            </div>
+            <button class="btn btn-back" onclick="goToScreen('homeScreen')">
+                <span>←</span>
+                <span data-i18n="back">Back</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mode Screen -->
+    <div id="modeScreen" class="screen">
+        <div class="container">
+            <div class="page-title">
+                <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <span style="font-size: 4rem;">📷</span>
+                    <span style="font-size: 4rem;">✍️</span>
+                </div>
+                <h2 data-i18n="selectMode">Select Mode</h2>
+                <p data-i18n="selectModeDesc">Choose how you want to communicate</p>
+
+                
+            </div>
+            <div class="grid-3">
+                <button class="card gradient-cyan-blue mode-card" onclick="goToScreen('signToTextScreen')">
+                    <div class="card-content">
+                        <div>📷</div>
+                        <div class="mode-card-emoji">✌️</div>
+                        <div 
+                            style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;" 
+                            data-i18n="signToText"
+                            
+                        >
+                            Sign to Text
+                        </div>
+                        <div 
+                            style="font-size: 1rem; opacity: 0.9;" 
+                            data-i18n="signToTextDesc"
+                            
+                        >
+                            Convert sign language to text in real-time
+                        </div>
+                    </div>
+                </button>
+                <button class="card gradient-green-emerald-2 mode-card" onclick="goToScreen('textToSignScreen')">
+                    <div class="card-content">
+                        <div>✍️</div>
+                        <div class="mode-card-emoji">🖐️</div>
+                        <div 
+                            style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;"
+                            data-i18n="textToSign"
+                        >
+                            Text to Sign
+                        </div>
+                        <div 
+                            style="font-size: 1rem; opacity: 0.9;"
+                            data-i18n="textToSignDesc"
+                        >
+                            Convert text to sign language animations
+                        </div>
+                    </div>
+                </button>
+                <button class="card gradient-purple-pink mode-card" onclick="goToScreen('learnISLScreen')">
+                    <div class="card-content">
+                        <div>✨</div>
+                        <div class="mode-card-emoji">📚</div>
+                        <div 
+                            style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;"
+                            data-i18n="learnISL"
+                        >
+                            Learn ISL
+                        </div>
+                        <div 
+                            style="font-size: 1rem; opacity: 0.9;"
+                            data-i18n="learnISLDesc"
+                        >
+                            Learn Indian Sign Language basics
+                        </div>
+                    </div>
+                </button>
+            </div>
+            <button class="btn btn-back" onclick="goToScreen('languageScreen')">
+                <span>←</span>
+                <span data-i18n="back">Back</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sign to Text Screen -->
+    <div id="signToTextScreen" class="screen">
+        <div class="container">
+            <div class="page-title">
+                <h2 
+                    style="background: linear-gradient(90deg, #0891b2, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+                    data-i18n="signToText"
+                >
+                    Sign to Text
+                </h2>
+                <p data-i18n="showGesture">Show your sign language gestures to the camera</p>
+            </div>
+            <div class="video-container">
+                <div class="video-area">
+                     <video
+                        id="cameraVideo"
+                        autoplay
+                        playsinline
+                        muted
+                        class="hidden">
+                    </video>
+                    <div id="cameraPlaceholder" class="video-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <p 
+                            style="font-size: 1.5rem; font-weight: 600;"
+                            data-i18n="cameraOff"
+                        >
+                            Camera is off
+                        </p>
+                        <p 
+                            style="font-size: 1.125rem; opacity: 0.6; margin-top: 0.5rem;"
+                            data-i18n="pressStart"
+                        >
+                            Press Start Camera to begin
+                        </p>
+                    </div>
+                    <div id="liveIndicator" class="live-indicator hidden">
+                        <div class="live-dot"></div>
+                        <span>LIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="captureCanvas" width="640" height="480" class="hidden"></canvas>
+            <div class="prediction-box">
+                <div class="prediction-label" data-i18n="predictedText">
+                    ✨ Predicted Text:
+                </div>
+                <div class="prediction-text" id="predictionText">-</div>
+            </div>
+            <button id="startCameraBtn" class="btn gradient-green-emerald-2" style="color: white; margin-bottom: 1rem;" onclick="startCamera()">
+                <span>▶️</span>
+                <span data-i18n="startCamera">Start Camera</span>
+            </button>
+            <button id="stopCameraBtn" class="btn hidden" style="background: linear-gradient(90deg, #ef4444, #f97316); color: white; margin-bottom: 1rem;" onclick="stopCamera()">
+                <span>⏹️</span>
+                <span data-i18n="stopCamera">Stop Camera</span>
+            </button>
+
+            
+            <button class="btn btn-back" onclick="goToScreen('modeScreen'); stopCamera();">
+                <span>←</span>
+                <span data-i18n="back">Back</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Text to Sign Screen -->
+    <div id="textToSignScreen" class="screen">
+        <div class="container">
+            <div class="page-title">
+                <h2 
+                    style="background: linear-gradient(90deg, #059669, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+                    data-i18n="textToSign"
+                >
+                    Text to Sign
+                </h2>
+                <p data-i18n="textToSignDesc">Type your message and see it in sign language</p>
+
+            </div>
+            <div class="input-container">
+                <input
+                    type="text"
+                    id="textInput"
+                    class="text-input"
+                    data-i18n-placeholder="typeHere"
+                    placeholder="Type text here...">
+
+                <span class="input-icon">✍️</span>
+            </div>
+            <button class="btn gradient-green-emerald-2" style="color: white; margin-bottom: 2rem;" onclick="convertText()">
+                <span>⚡</span>
+                <span data-i18n="convert">Convert to Sign Language</span>
+                <span>✨</span>
+            </button>
+            <div class="animation-display" id="signOutput">
+                <p 
+                    style="opacity:0.6;"
+                    data-i18n="signOutputHint"
+                >
+                    Sign images will appear here
+                </p>
+            </div>
+
+            <button class="btn btn-back" onclick="goToScreen('modeScreen')">
+                <span>←</span>
+                <span data-i18n="back">Back</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Learn ISL Screen -->
+    <div id="learnISLScreen" class="screen">
+        <div class="container">
+            <div class="page-title">
+                <div style="font-size: 5rem; margin-bottom: 1rem;">✨</div>
+                <h2 
+                    style="background: linear-gradient(90deg, #9333ea, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+                    data-i18n="learnISL"
+                >
+                    Learn ISL
+                </h2>
+                <p data-i18n="chooseCategory">Choose a category to start learning</p>
+            </div>
+            <div class="grid-4">
+                <button class="card gradient-red-pink" onclick="selectCategory('Alphabets')">
+                    <div class="card-content">
+                        <div class="card-emoji">🔤</div>
+                        <div class="category-label" data-category="Alphabets">Alphabets</div>
+                    </div>
+                </button>
+                <button class="card gradient-blue-cyan" onclick="selectCategory('Numbers')">
+                    <div class="card-content">
+                        <div class="card-emoji">🔢</div>
+                        <div class="category-label" data-category="Numbers">Numbers</div>
+                    </div>
+                </button>
+                <button class="card gradient-purple-indigo" onclick="selectCategory('Days')">
+                    <div class="card-content">
+                        <div class="card-emoji">📅</div>
+                        <div class="category-label" data-category="Days">Days</div>
+                    </div>
+                </button>
+                <button class="card gradient-yellow-orange" onclick="selectCategory('Colours')">
+                    <div class="card-content">
+                        <div class="card-emoji">🎨</div>
+                        <div class="category-label" data-category="Colours">Colours</div>
+                    </div>
+                </button>
+                <button class="card gradient-green-emerald" onclick="selectCategory('Relationships')">
+                    <div class="card-content">
+                        <div class="card-emoji">👨‍👩‍👧‍👦</div>
+                        <div class="category-label" data-category="Relationships">Relationships</div>
+                    </div>
+                </button>
+                <button class="card gradient-amber-yellow" onclick="selectCategory('Quality')">
+                    <div class="card-content">
+                        <div class="card-emoji">⭐</div>
+                        <div class="category-label" data-category="Quality">Quality</div>
+                    </div>
+                </button>
+                <button class="card gradient-teal-cyan" onclick="selectCategory('Basic Words 1')">
+                    <div class="card-content">
+                        <div class="card-emoji">📖</div>
+                        <div class="category-label" data-category="Basic Words 1">Basic Words 1</div>
+                    </div>
+                </button>
+                <button class="card gradient-rose-pink" onclick="selectCategory('Basic Words 2')">
+                    <div class="card-content">
+                        <div class="card-emoji">📚</div>
+                        <div class="category-label" data-category="Basic Words 2">Basic Words 2</div>
+                    </div>
+                </button>
+            </div>
+            <button class="btn btn-back" onclick="goToScreen('modeScreen')">
+                <span>←</span>
+                <span data-i18n="back">Back</span>
+            </button>
+
+            
+        </div>
+    </div>
+
+    <!-- Category Detail Screen -->
+    <div id="categoryDetailScreen" class="screen">
+        <div class="container">
+            <div class="page-title">
+                <h2 id="categoryTitle"></h2>
+                <p data-i18n="selectItem">Select an item to learn its sign</p>
+            </div>
+            <div class="grid-5" id="categoryItems"></div>
+            
+            <button class="btn btn-primary" onclick="startQuiz()">
+                🧠 <span data-i18n="startQuiz">Start Quiz</span>
+            </button>
+
+
+            <button class="btn btn-back" onclick="goToScreen('learnISLScreen')">
+                <span>←</span>
+                <span data-i18n="back"> Back</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="quizScreen" class="screen">
+        <div class="container">
+
+            <h2 id="quizQuestion"></h2>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <button class="btn btn-primary hidden" id="nextQuestionBtn">
+                <span data-i18n="nextQuestion">Next Question</span>
+            </button>
+
+            <button class="btn btn-primary" onclick="exitQuiz()">
+                ❌ <span data-i18n="exitQuiz">Exit Quiz</span>
+            </button>
+
+            <button class="btn btn-back" onclick="goToScreen('categoryDetailScreen')">
+                ←<span data-i18n="back">Back</span>
+            </button>
+
+
+
+        </div>
+    </div>
+
+
+    <div id="signDisplayScreen" class="screen">
+        <div class="container">
+            <div class="page-title">
+                <h2 id="signTitle">SIGN</h2>
+            </div>
+
+            <div class="animation-container">
+                <div class="animation-display">
+                    <img id="signImage" src="" alt="Sign">
+                </div>
+            </div>
+
+            <button class="btn btn-back" onclick="goToScreen('categoryDetailScreen')">
+                <span>←</span>
+                <span data-i18n="back">Back</span>
+            </button>
+        </div>
+    </div>
+
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+</body>
+</html>
